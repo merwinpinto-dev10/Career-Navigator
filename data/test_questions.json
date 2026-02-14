@@ -1,0 +1,260 @@
+{
+    "aptitude_test": [
+        {
+            "id": 1,
+            "question": "If 5 workers can complete a task in 12 days, how many days will it take 3 workers to complete the same task?",
+            "type": "number",
+            "correct_answer": 20,
+            "explanation": "5 workers × 12 days = 60 worker-days needed. 60 ÷ 3 workers = 20 days",
+            "category": "mathematics",
+            "difficulty": "medium",
+            "points": 10
+        },
+        {
+            "id": 2,
+            "question": "What is the next number in the sequence: 2, 6, 12, 20, 30, ?",
+            "type": "number",
+            "correct_answer": 42,
+            "explanation": "The differences between consecutive numbers are 4, 6, 8, 10, 12. The next difference is 12, so 30 + 12 = 42",
+            "category": "logical_reasoning",
+            "difficulty": "medium",
+            "points": 10
+        },
+        {
+            "id": 3,
+            "question": "If CODE is written as DPEF, how would BRAIN be written?",
+            "type": "text",
+            "correct_answer": "CSBJO",
+            "explanation": "Each letter is shifted by one position forward in the alphabet",
+            "category": "verbal_reasoning",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 4,
+            "question": "A clock shows 3:15. What is the angle between the hour and minute hands?",
+            "type": "number",
+            "correct_answer": 7.5,
+            "tolerance": 0.5,
+            "explanation": "At 3:15, the minute hand is at 90° and the hour hand is at 97.5°. The angle is 7.5°",
+            "category": "mathematics",
+            "difficulty": "hard",
+            "points": 15
+        },
+        {
+            "id": 5,
+            "question": "Which word does NOT belong: Apple, Banana, Carrot, Mango, Orange",
+            "type": "text",
+            "correct_answer": "Carrot",
+            "explanation": "Carrot is a vegetable; all others are fruits",
+            "category": "logical_reasoning",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 6,
+            "question": "If a car travels 240 km in 3 hours, what is its average speed in km/h?",
+            "type": "number",
+            "correct_answer": 80,
+            "explanation": "Speed = Distance ÷ Time = 240 ÷ 3 = 80 km/h",
+            "category": "mathematics",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 7,
+            "question": "What is 15% of 200?",
+            "type": "number",
+            "correct_answer": 30,
+            "explanation": "200 × 0.15 = 30",
+            "category": "mathematics",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 8,
+            "question": "Complete the analogy: Doctor : Hospital :: Teacher : ?",
+            "type": "text",
+            "correct_answer": "School",
+            "explanation": "A doctor works in a hospital, and a teacher works in a school",
+            "category": "verbal_reasoning",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 9,
+            "question": "How many sides does a hexagon have?",
+            "type": "number",
+            "correct_answer": 6,
+            "explanation": "A hexagon has 6 sides",
+            "category": "general_knowledge",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 10,
+            "question": "If 3x + 5 = 20, what is the value of x?",
+            "type": "number",
+            "correct_answer": 5,
+            "explanation": "3x = 15, so x = 5",
+            "category": "mathematics",
+            "difficulty": "medium",
+            "points": 10
+        }
+    ],
+    "trivia_questions": [
+        {
+            "id": 1,
+            "question": "Which programming language is known as the 'language of the web'?",
+            "options": [
+                "Python",
+                "JavaScript",
+                "Java",
+                "C++"
+            ],
+            "correct_index": 1,
+            "category": "Technology",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 2,
+            "question": "What does 'UX' stand for in UX Design?",
+            "options": [
+                "User Extension",
+                "User Experience",
+                "Unique Experience",
+                "Universal Experience"
+            ],
+            "correct_index": 1,
+            "category": "Design",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 3,
+            "question": "Which professional takes the Hippocratic Oath?",
+            "options": [
+                "Lawyers",
+                "Teachers",
+                "Doctors",
+                "Engineers"
+            ],
+            "correct_index": 2,
+            "category": "Healthcare",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 4,
+            "question": "What is the primary role of a financial analyst?",
+            "options": [
+                "Teaching finance",
+                "Analyzing investments",
+                "Selling products",
+                "Managing teams"
+            ],
+            "correct_index": 1,
+            "category": "Finance",
+            "difficulty": "medium",
+            "points": 10
+        },
+        {
+            "id": 5,
+            "question": "Which software is most commonly used by graphic designers?",
+            "options": [
+                "Excel",
+                "Adobe Photoshop",
+                "PowerPoint",
+                "Word"
+            ],
+            "correct_index": 1,
+            "category": "Design",
+            "difficulty": "easy",
+            "points": 10
+        },
+        {
+            "id": 6,
+            "question": "What does CAD stand for in engineering?",
+            "options": [
+                "Computer Aided Design",
+                "Central Analysis Data",
+                "Complex Algorithm Design",
+                "Creative Art Development"
+            ],
+            "correct_index": 0,
+            "category": "Engineering",
+            "difficulty": "medium",
+            "points": 10
+        },
+        {
+            "id": 7,
+            "question": "Which degree is typically required to become a registered nurse?",
+            "options": [
+                "High School Diploma",
+                "Associate or Bachelor Degree",
+                "Doctoral Degree",
+                "No formal education"
+            ],
+            "correct_index": 1,
+            "category": "Healthcare",
+            "difficulty": "medium",
+            "points": 10
+        },
+        {
+            "id": 8,
+            "question": "What is the primary programming language used for machine learning?",
+            "options": [
+                "JavaScript",
+                "Python",
+                "HTML",
+                "CSS"
+            ],
+            "correct_index": 1,
+            "category": "Technology",
+            "difficulty": "medium",
+            "points": 10
+        },
+        {
+            "id": 9,
+            "question": "What is the average job growth rate for software engineers?",
+            "options": [
+                "5%",
+                "10%",
+                "22%",
+                "30%"
+            ],
+            "correct_index": 2,
+            "category": "Technology",
+            "difficulty": "hard",
+            "points": 15
+        },
+        {
+            "id": 10,
+            "question": "Which professional is responsible for designing building structures?",
+            "options": [
+                "Civil Engineer",
+                "Architect",
+                "Both A and B",
+                "Interior Designer"
+            ],
+            "correct_index": 2,
+            "category": "Engineering",
+            "difficulty": "medium",
+            "points": 10
+        }
+    ],
+    "metadata": {
+        "aptitude_test": {
+            "total_questions": 10,
+            "time_limit_minutes": 15,
+            "total_points": 105,
+            "passing_score": 60
+        },
+        "trivia_quiz": {
+            "total_questions": 10,
+            "time_limit_minutes": null,
+            "total_points": 105
+        }
+    }
+}

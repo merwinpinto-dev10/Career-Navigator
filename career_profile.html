@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Profile - Career Navigator</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="career-profile-page">
+        <header class="profile-header">
+            <a href="recommendations.html" class="back-button">← Back to Recommendations</a>
+        </header>
+
+        <main class="profile-content" id="profileContent">
+            <div class="loading-state">
+                <div class="loader"></div>
+                <p>Loading career profile...</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadCareerProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const careerId = urlParams.get('id');
+
+            if (!careerId) {
+                document.getElementById('profileContent').innerHTML = `
+                    <div class="error-state">
+                        <h2>Career Not Found</h2>
+                        <p>The requested career profile could not be found.</p>
+                        <button onclick="window.location.href='recommendations.html'" class="btn btn-primary">
+                            View All Careers
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:5000/api/career/${careerId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    displayCareerProfile(data.career);
+                } else {
+                    throw new Error('Career not found');
+                }
+            } catch (error) {
+                console.error('Error loading career:', error);
+                document.getElementById('profileContent').innerHTML = `
+                    <div class="error-state">
+                        <h2>Error Loading Profile</h2>
+                        <p>Unable to load the career profile. Please try again.</p>
+                        <button onclick="window.location.href='recommendations.html'" class="btn btn-primary">
+                            View All Careers
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayCareerProfile(career) {
+            const content = document.getElementById('profileContent');
+
+            content.innerHTML = `
+                <div class="profile-hero">
+                    <div class="profile-hero-content">
+                        <h1 class="profile-title">${career.name}</h1>
+                        <p class="profile-category">${career.category}</p>
+                        <p class="profile-tagline">${career.description}</p>
+                    </div>
+                </div>
+
+                <div class="profile-body">
+                    <!-- Overview Section -->
+                    <section class="profile-section">
+                        <h2>📋 Career Overview</h2>
+                        <p class="detailed-description">${career.detailed_description}</p>
+                    </section>
+
+                    <!-- Key Stats -->
+                    <section class="profile-section">
+                        <h2>📊 Key Statistics</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">💰</div>
+                                <h3>Salary Range</h3>
+                                <p class="stat-value">$${career.salary_range.min.toLocaleString()} - $${career.salary_range.max.toLocaleString()}</p>
+                                <p class="stat-label">per year (${career.salary_range.currency})</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📈</div>
+                                <h3>Growth Rate</h3>
+                                <p class="stat-value">${career.growth_rate}</p>
+                                <p class="stat-label">projected growth</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🎯</div>
+                                <h3>Job Outlook</h3>
+                                <p class="stat-value">${career.job_outlook}</p>
+                                <p class="stat-label">employment prospects</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🎓</div>
+                                <h3>Education</h3>
+                                <p class="stat-value">${career.education_required}</p>
+                                <p class="stat-label">minimum required</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Required Skills -->
+                    <section class="profile-section">
+                        <h2>🛠️ Required Skills</h2>
+                        <div class="skills-grid">
+                            ${career.required_skills.map(skill => `
+                                <div class="skill-badge">${skill}</div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Interests -->
+                    <section class="profile-section">
+                        <h2>💡 Matching Interests</h2>
+                        <div class="interests-grid">
+                            ${career.interests.map(interest => `
+                                <div class="interest-badge">${interest}</div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Work Environment -->
+                    <section class="profile-section">
+                        <h2>🏢 Work Environment</h2>
+                        <p class="work-env-desc">Typical work environment: <strong>${career.work_environment}</strong></p>
+                    </section>
+
+                    <!-- Personality Fit -->
+                    <section class="profile-section">
+                        <h2>🧠 Personality Fit</h2>
+                        <p>This career is well-suited for individuals with the following personality traits:</p>
+                        <div class="personality-tags">
+                            ${career.personality_fit.map(trait => `
+                                <span class="personality-tag">${trait}</span>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Related Careers -->
+                    <section class="profile-section">
+                        <h2>🔗 Related Careers</h2>
+                        <p>If you're interested in ${career.name}, you might also consider:</p>
+                        <div class="related-careers">
+                            ${career.related_careers.map(relatedCareer => `
+                                <div class="related-career-card">${relatedCareer}</div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Action Buttons -->
+                    <section class="profile-actions">
+                        <button onclick="window.location.href='career_quiz.html'" class="btn btn-primary btn-large">
+                            Take Career Quiz
+                        </button>
+                        <button onclick="window.location.href='recommendations.html'" class="btn btn-outline btn-large">
+                            View All Careers
+                        </button>
+                    </section>
+                </div>
+            `;
+        }
+
+        // Initialize
+        loadCareerProfile();
+    </script>
+</body>
+
+</html>

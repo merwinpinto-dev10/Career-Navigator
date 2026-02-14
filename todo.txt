@@ -1,0 +1,46 @@
+Personal_Career_Navigator/
+│
+├── recommendation/                          # Career recommendation module
+│   ├── app.py                              # Main Flask app for recommendations
+│   ├── career_data.py                      # Career database and profiles
+│   ├── recommendation_engine.py            # ML recommendation algorithm
+│   └── careers_dataset.csv                 # Career data (optional)
+│
+├── auth/                                    # Authentication module
+│   ├── auth_server.py                      # User authentication backend
+│   └── user_database.json                  # Simple user storage (or use SQLite)
+│
+├── templates/                               # HTML templates
+│   ├── index.html                          # Landing/Login page
+│   ├── register.html                       # Registration page
+│   ├── dashboard.html                      # User dashboard
+│   ├── career_quiz.html                    # Career assessment quiz
+│   ├── recommendations.html                # Career recommendations display
+│   ├── aptitude_test.html                  # IQ/Aptitude test
+│   ├── trivia.html                         # Trivia quiz page
+│   └── career_profile.html                 # Detailed career profile
+│
+├── static/                                  # Static files (CSS, JS, images)
+│   ├── css/
+│   │   ├── styles.css                      # Main stylesheet
+│   │   ├── dashboard.css                   # Dashboard-specific styles
+│   │   └── quiz.css                        # Quiz-specific styles
+│   │
+│   ├── js/
+│   │   ├── main.js                         # Main JavaScript file
+│   │   ├── quiz.js                         # Quiz functionality
+│   │   ├── recommendations.js              # Recommendation handling
+│   │   └── chatbot.js                      # Chatbot functionality
+│   │
+│   └── images/                             # Images and icons
+│       ├── logo.png
+│       └── career_icons/
+│
+├── data/                                    # Data files
+│   ├── careers.json                        # Career database
+│   ├── skills.json                         # Skills mapping
+│   └── quiz_questions.json                 # Quiz questions database
+│
+├── requirements.txt                         # Python dependencies
+├── README.md                               # Project documentation
+└── main.py                                 # Main entry point (optional)

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Quiz - Career Navigator</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="quiz-container">
+        <header class="quiz-header">
+            <a href="dashboard.html" class="back-button">← Back to Dashboard</a>
+            <h1>🎮 Career Trivia Quiz</h1>
+            <div class="trivia-stats">
+                <div class="stat">Score: <span id="triviaScore">0</span></div>
+                <div class="stat">Question: <span id="questionNumber">1</span>/10</div>
+            </div>
+        </header>
+
+        <main class="quiz-content">
+            <div id="triviaContainer"></div>
+        </main>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Quiz Complete!</h2>
+                <div id="triviaResults"></div>
+                <div class="modal-actions">
+                    <button onclick="restartTrivia()" class="btn btn-primary">Play Again</button>
+                    <button onclick="window.location.href='dashboard.html'" class="btn btn-outline">Back to
+                        Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const triviaQuestions = [
+            {
+                question: 'Which programming language is known as the "language of the web"?',
+                options: ['Python', 'JavaScript', 'Java', 'C++'],
+                correct: 1,
+                category: 'Technology'
+            },
+            {
+                question: 'What does "UX" stand for in UX Design?',
+                options: ['User Extension', 'User Experience', 'Unique Experience', 'Universal Experience'],
+                correct: 1,
+                category: 'Design'
+            },
+            {
+                question: 'Which professional takes the Hippocratic Oath?',
+                options: ['Lawyers', 'Teachers', 'Doctors', 'Engineers'],
+                correct: 2,
+                category: 'Healthcare'
+            },
+            {
+                question: 'What is the primary role of a financial analyst?',
+                options: ['Teaching finance', 'Analyzing investments', 'Selling products', 'Managing teams'],
+                correct: 1,
+                category: 'Finance'
+            },
+            {
+                question: 'Which software is most commonly used by graphic designers?',
+                options: ['Excel', 'Adobe Photoshop', 'PowerPoint', 'Word'],
+                correct: 1,
+                category: 'Design'
+            },
+            {
+                question: 'What does CAD stand for in engineering?',
+                options: ['Computer Aided Design', 'Central Analysis Data', 'Complex Algorithm Design', 'Creative Art Development'],
+                correct: 0,
+                category: 'Engineering'
+            },
+            {
+                question: 'Which degree is typically required to become a registered nurse?',
+                options: ['High School Diploma', 'Associate or Bachelor Degree', 'Doctoral Degree', 'No formal education'],
+                correct: 1,
+                category: 'Healthcare'
+            },
+            {
+                question: 'What is the primary programming language used for machine learning?',
+                options: ['JavaScript', 'Python', 'HTML', 'CSS'],
+                correct: 1,
+                category: 'Technology'
+            },
+            {
+                question: 'What is the average job growth rate for software engineers?',
+                options: ['5%', '10%', '22%', '30%'],
+                correct: 2,
+                category: 'Technology'
+            },
+            {
+                question: 'Which professional is responsible for designing building structures?',
+                options: ['Civil Engineer', 'Architect', 'Both A and B', 'Interior Designer'],
+                correct: 2,
+                category: 'Engineering'
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        function displayTriviaQuestion() {
+            const question = triviaQuestions[currentQuestion];
+            const container = document.getElementById('triviaContainer');
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <div class="category-badge">${question.category}</div>
+                    <h2 class="question-title">${question.question}</h2>
+                    <div class="trivia-options">
+                        ${question.options.map((option, index) => `
+                            <button class="trivia-option" onclick="selectAnswer(${index})" data-index="${index}">
+                                <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+                                <span class="option-text">${option}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="answerFeedback" class="feedback" style="display: none;"></div>
+                    <button id="submitAnswer" onclick="checkTriviaAnswer()" class="btn btn-primary" disabled>Submit Answer</button>
+                </div>
+            `;
+
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(index) {
+            selectedAnswer = index;
+
+            // Remove previous selection
+            document.querySelectorAll('.trivia-option').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Add selection to clicked option
+            document.querySelector(`[data-index="${index}"]`).classList.add('selected');
+            document.getElementById('submitAnswer').disabled = false;
+        }
+
+        function checkTriviaAnswer() {
+            const question = triviaQuestions[currentQuestion];
+            const feedback = document.getElementById('answerFeedback');
+            const options = document.querySelectorAll('.trivia-option');
+
+            if (selectedAnswer === null) {
+                alert('Please select an answer');
+                return;
+            }
+
+            // Disable all options
+            options.forEach(btn => btn.disabled = true);
+            document.getElementById('submitAnswer').disabled = true;
+
+            // Show correct answer
+            options[question.correct].classList.add('correct');
+
+            if (selectedAnswer === question.correct) {
+                score++;
+                document.getElementById('triviaScore').textContent = score;
+                feedback.className = 'feedback feedback-correct';
+                feedback.innerHTML = '✓ Correct! Well done!';
+            } else {
+                options[selectedAnswer].classList.add('incorrect');
+                feedback.className = 'feedback feedback-incorrect';
+                feedback.innerHTML = `✗ Incorrect. The correct answer is ${String.fromCharCode(65 + question.correct)}: ${question.options[question.correct]}`;
+            }
+
+            feedback.style.display = 'block';
+
+            // Show next button
+            setTimeout(() => {
+                if (currentQuestion < triviaQuestions.length - 1) {
+                    currentQuestion++;
+                    displayTriviaQuestion();
+                } else {
+                    showTriviaResults();
+                }
+            }, 2000);
+        }
+
+        function showTriviaResults() {
+            const percentage = (score / triviaQuestions.length) * 100;
+
+            let message;
+            let emoji;
+
+            if (percentage === 100) {
+                message = 'Perfect Score! You\'re a career expert!';
+                emoji = '🏆';
+            } else if (percentage >= 80) {
+                message = 'Excellent work! You know your careers well!';
+                emoji = '🌟';
+            } else if (percentage >= 60) {
+                message = 'Good job! Keep learning about different careers!';
+                emoji = '👍';
+            } else {
+                message = 'Nice try! Explore more career paths to improve!';
+                emoji = '💪';
+            }
+
+            document.getElementById('triviaResults').innerHTML = `
+                <div class="results-summary">
+                    <div class="results-emoji">${emoji}</div>
+                    <h3>${message}</h3>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span class="score-percentage">${percentage.toFixed(0)}%</span>
+                        </div>
+                    </div>
+                    <p class="score-text">You scored ${score} out of ${triviaQuestions.length}</p>
+                </div>
+            `;
+
+            document.getElementById('resultsModal').style.display = 'flex';
+        }
+
+        function restartTrivia() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            document.getElementById('triviaScore').textContent = '0';
+            document.getElementById('resultsModal').style.display = 'none';
+            displayTriviaQuestion();
+        }
+
+        // Initialize
+        displayTriviaQuestion();
+    </script>
+</body>
+
+</html>

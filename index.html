@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Career Navigator - Your AI-Powered Career Guide</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="landing-container">
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h1 class="brand-logo">🎯 Career Navigator</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <button onclick="showLogin()" class="btn btn-outline">Login</button>
+                    <button onclick="window.location.href='register.html'" class="btn btn-primary">Get Started</button>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Navigate Your Future with <span class="gradient-text">AI-Powered
+                            Insights</span></h1>
+                    <p class="hero-subtitle">Discover personalized career recommendations, explore detailed career
+                        paths, and make informed decisions about your future. Your journey to the perfect career starts
+                        here.</p>
+                    <div class="hero-buttons">
+                        <button onclick="window.location.href='register.html'" class="btn btn-large btn-primary">Start
+                            Your Journey</button>
+                        <button onclick="showLogin()" class="btn btn-large btn-outline">Login to Continue</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card card-1">
+                        <div class="card-icon">💼</div>
+                        <div class="card-text">15+ Career Paths</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-icon">🤖</div>
+                        <div class="card-text">AI-Powered Matching</div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="card-icon">📊</div>
+                        <div class="card-text">Personalized Insights</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2 class="section-title">Everything You Need to Find Your Perfect Career</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>AI Career Matching</h3>
+                    <p>Our advanced ML algorithm analyzes your skills, interests, and personality to recommend the best
+                        career paths tailored just for you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Comprehensive Career Profiles</h3>
+                    <p>Explore detailed information about salaries, required skills, education, job outlook, and growth
+                        opportunities for each career.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Aptitude & IQ Tests</h3>
+                    <p>Test your knowledge and abilities with our curated aptitude tests designed to help you understand
+                        your strengths.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Interactive Quizzes</h3>
+                    <p>Answer engaging questions about your interests and preferences to get accurate career
+                        recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Track Your Progress</h3>
+                    <p>Monitor your career exploration journey with a personalized dashboard that saves your history and
+                        recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Educational Guidance</h3>
+                    <p>Get insights on required education levels, courses, and qualifications needed for your dream
+                        career.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2 class="section-title">Making Career Choices Accessible to Everyone</h2>
+                <p class="about-text">Our mission is to empower students and professionals with AI-based career
+                    counseling, helping them make informed decisions about their future. We provide personalized
+                    recommendations, job descriptions, salary insights, and detailed career paths to optimize your
+                    educational and professional journey.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLogin()">&times;</span>
+            <h2>Welcome Back!</h2>
+            <p class="modal-subtitle">Login to continue your career journey</p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUsername">Username or Email</label>
+                    <input type="text" id="loginUsername" name="username" required
+                        placeholder="Enter your username or email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required
+                        placeholder="Enter your password">
+                </div>
+                <div class="form-error" id="loginError"></div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <p class="modal-footer">Don't have an account? <a href="register.html">Register here</a></p>
+        </div>
+    </div>
+
+    <script src="static/js/main.js"></script>
+    <script>
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+
+            try {
+                const response = await fetch('http://localhost:5001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorDiv.textContent = data.error || 'Login failed';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Connection error. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = function (event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                closeLogin();
+            }
+        }
+    </script>
+</body>
+
+</html>

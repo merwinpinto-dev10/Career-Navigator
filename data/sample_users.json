@@ -1,0 +1,117 @@
+{
+    "test_users": [
+        {
+            "username": "demo_user",
+            "email": "demo@example.com",
+            "full_name": "Demo User",
+            "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+            "created_at": "2024-01-01T00:00:00",
+            "profile": {
+                "interests": [
+                    "technology",
+                    "problem solving",
+                    "creativity"
+                ],
+                "skills": [
+                    "programming",
+                    "communication",
+                    "analytical thinking"
+                ],
+                "education": "Bachelor's Degree",
+                "work_preference": "remote",
+                "salary_expectation": "high"
+            },
+            "quiz_history": [
+                {
+                    "quiz_id": "career_quiz_001",
+                    "completed_at": "2024-01-15T10:30:00",
+                    "answers": {
+                        "q1": "technology",
+                        "q2": "programming",
+                        "q3": "remote",
+                        "q4": "growth",
+                        "q5": "analytical",
+                        "q6": "bachelors",
+                        "q7": "mathematics",
+                        "q8": "analytical",
+                        "q9": "technical",
+                        "q10": "high"
+                    },
+                    "score": 100
+                }
+            ],
+            "recommendations_history": [
+                {
+                    "generated_at": "2024-01-15T10:35:00",
+                    "top_careers": [
+                        {
+                            "career_id": 1,
+                            "career_name": "Software Engineer",
+                            "match_score": 95
+                        },
+                        {
+                            "career_id": 2,
+                            "career_name": "Data Scientist",
+                            "match_score": 88
+                        },
+                        {
+                            "career_id": 8,
+                            "career_name": "Machine Learning Engineer",
+                            "match_score": 85
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "username": "student_user",
+            "email": "student@example.com",
+            "full_name": "Student User",
+            "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+            "created_at": "2024-01-02T00:00:00",
+            "profile": {
+                "interests": [
+                    "healthcare",
+                    "helping others",
+                    "science"
+                ],
+                "skills": [
+                    "communication",
+                    "empathy",
+                    "organization"
+                ],
+                "education": "Associate Degree",
+                "work_preference": "hospital",
+                "salary_expectation": "medium"
+            },
+            "quiz_history": [],
+            "recommendations_history": []
+        },
+        {
+            "username": "creative_user",
+            "email": "creative@example.com",
+            "full_name": "Creative Professional",
+            "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+            "created_at": "2024-01-03T00:00:00",
+            "profile": {
+                "interests": [
+                    "creativity",
+                    "design",
+                    "art"
+                ],
+                "skills": [
+                    "design",
+                    "creativity",
+                    "communication"
+                ],
+                "education": "Bachelor's Degree",
+                "work_preference": "remote",
+                "salary_expectation": "medium"
+            },
+            "quiz_history": [],
+            "recommendations_history": []
+        }
+    ],
+    "note": "Password for all test users is 'password' (hashed with SHA-256)",
+    "password_plaintext": "password"
+}

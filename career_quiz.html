@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quiz - Career Navigator</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="quiz-container">
+        <!-- Header -->
+        <header class="quiz-header">
+            <a href="dashboard.html" class="back-button">← Back to Dashboard</a>
+            <h1>🎯 Career Assessment Quiz</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p class="progress-text"><span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></p>
+        </header>
+
+        <!-- Quiz Content -->
+        <main class="quiz-content">
+            <div id="quizContainer">
+                <!-- Questions will be loaded here -->
+            </div>
+
+            <div class="quiz-navigation">
+                <button id="prevBtn" onclick="previousQuestion()" class="btn btn-outline"
+                    style="display: none;">Previous</button>
+                <button id="nextBtn" onclick="nextQuestion()" class="btn btn-primary">Next</button>
+                <button id="submitBtn" onclick="submitQuiz()" class="btn btn-success" style="display: none;">View
+                    Recommendations</button>
+            </div>
+        </main>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Quiz Complete!</h2>
+                <p class="modal-subtitle">Generating your personalized career recommendations...</p>
+                <div class="loader"></div>
+                <div id="resultsContent" style="display: none;">
+                    <p>Based on your responses, we've identified your top interests and skills!</p>
+                    <button onclick="viewRecommendations()" class="btn btn-primary btn-block">View Your
+                        Recommendations</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/quiz.js"></script>
+    <script>
+        const quizQuestions = [
+            {
+                id: 'q1',
+                question: 'What type of activities do you enjoy the most?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'technology', label: 'Working with computers and technology' },
+                    { value: 'creative', label: 'Creating art, designs, or content' },
+                    { value: 'helping', label: 'Helping and caring for others' },
+                    { value: 'business', label: 'Managing projects and leading teams' },
+                    { value: 'science', label: 'Conducting experiments and research' }
+                ]
+            },
+            {
+                id: 'q2',
+                question: 'Which skill do you consider your strongest?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'programming', label: 'Programming and coding' },
+                    { value: 'communication', label: 'Communication and presentation' },
+                    { value: 'problem-solving', label: 'Problem solving and analytics' },
+                    { value: 'creativity', label: 'Creativity and design' },
+                    { value: 'organization', label: 'Organization and planning' }
+                ]
+            },
+            {
+                id: 'q3',
+                question: 'What is your preferred work environment?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'office', label: 'Traditional office setting' },
+                    { value: 'remote', label: 'Remote or work from home' },
+                    { value: 'mixed', label: 'Hybrid (mix of office and field work)' },
+                    { value: 'hospital', label: 'Healthcare facilities' },
+                    { value: 'school', label: 'Educational institutions' }
+                ]
+            },
+            {
+                id: 'q4',
+                question: 'What motivates you most in a career?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'high-salary', label: 'High salary and financial stability' },
+                    { value: 'impact', label: 'Making a positive impact on society' },
+                    { value: 'creativity', label: 'Creative freedom and expression' },
+                    { value: 'growth', label: 'Career growth and advancement' },
+                    { value: 'balance', label: 'Work-life balance' }
+                ]
+            },
+            {
+                id: 'q5',
+                question: 'How do you prefer to solve problems?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'analytical', label: 'Through data analysis and logic' },
+                    { value: 'creative', label: 'Through creative and innovative solutions' },
+                    { value: 'collaborative', label: 'By collaborating with others' },
+                    { value: 'research', label: 'Through research and study' },
+                    { value: 'practical', label: 'Through hands-on experimentation' }
+                ]
+            },
+            {
+                id: 'q6',
+                question: 'What level of education are you pursuing or have completed?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'high school', label: 'High School' },
+                    { value: 'associate degree', label: 'Associate Degree' },
+                    { value: 'bachelor\'s degree', label: 'Bachelor\'s Degree' },
+                    { value: 'master\'s degree', label: 'Master\'s Degree' },
+                    { value: 'doctoral degree', label: 'Doctoral Degree' }
+                ]
+            },
+            {
+                id: 'q7',
+                question: 'Which of these interests you the most?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'mathematics', label: 'Mathematics and statistics' },
+                    { value: 'writing', label: 'Writing and storytelling' },
+                    { value: 'design', label: 'Design and visual arts' },
+                    { value: 'healthcare', label: 'Healthcare and medicine' },
+                    { value: 'engineering', label: 'Engineering and construction' }
+                ]
+            },
+            {
+                id: 'q8',
+                question: 'How would you describe your personality?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'analytical', label: 'Analytical and logical' },
+                    { value: 'creative', label: 'Creative and artistic' },
+                    { value: 'outgoing', label: 'Outgoing and social' },
+                    { value: 'compassionate', label: 'Compassionate and caring' },
+                    { value: 'detail-oriented', label: 'Detail-oriented and organized' }
+                ]
+            },
+            {
+                id: 'q9',
+                question: 'What type of tasks do you enjoy?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'technical', label: 'Technical and hands-on tasks' },
+                    { value: 'strategic', label: 'Strategic planning and decision-making' },
+                    { value: 'creative-work', label: 'Creative and design work' },
+                    { value: 'interpersonal', label: 'Interpersonal communication' },
+                    { value: 'research', label: 'Research and analysis' }
+                ]
+            },
+            {
+                id: 'q10',
+                question: 'What is your expected salary range?',
+                type: 'multiple-choice',
+                options: [
+                    { value: 'low', label: 'I prioritize passion over salary' },
+                    { value: 'medium', label: '$50,000 - $80,000 per year' },
+                    { value: 'high', label: '$80,000+ per year' }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let answers = {};
+
+        function initializeQuiz() {
+            displayQuestion();
+            updateProgress();
+        }
+
+        function displayQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            const container = document.getElementById('quizContainer');
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <h2 class="question-title">${question.question}</h2>
+                    <div class="options-container">
+                        ${question.options.map(option => `
+                            <label class="option-label">
+                                <input type="radio" name="${question.id}" value="${option.value}" 
+                                    ${answers[question.id] === option.value ? 'checked' : ''}>
+                                <span class="option-text">${option.label}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Add change event listeners
+            document.querySelectorAll(`input[name="${question.id}"]`).forEach(input => {
+                input.addEventListener('change', (e) => {
+                    answers[question.id] = e.target.value;
+                });
+            });
+
+            // Update button visibility
+            document.getElementById('prevBtn').style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+            document.getElementById('nextBtn').style.display = currentQuestionIndex < quizQuestions.length - 1 ? 'block' : 'none';
+            document.getElementById('submitBtn').style.display = currentQuestionIndex === quizQuestions.length - 1 ? 'block' : 'none';
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+        }
+
+        function nextQuestion() {
+            if (!answers[quizQuestions[currentQuestionIndex].id]) {
+                alert('Please select an answer before continuing');
+                return;
+            }
+
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        async function submitQuiz() {
+            if (!answers[quizQuestions[currentQuestionIndex].id]) {
+                alert('Please select an answer before submitting');
+                return;
+            }
+
+            // Show results modal
+            document.getElementById('resultsModal').style.display = 'flex';
+
+            try {
+                const response = await fetch('http://localhost:5000/api/quiz/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ answers })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store recommendations
+                    localStorage.setItem('latestRecommendations', JSON.stringify(data.recommendations));
+
+                    setTimeout(() => {
+                        document.querySelector('.loader').style.display = 'none';
+                        document.getElementById('resultsContent').style.display = 'block';
+                    }, 1500);
+                } else {
+                    alert('Error processing quiz. Please try again.');
+                    document.getElementById('resultsModal').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Connection error. Please try again.');
+                document.getElementById('resultsModal').style.display = 'none';
+            }
+        }
+
+        function viewRecommendations() {
+            window.location.href = 'recommendations.html';
+        }
+
+        // Initialize quiz on load
+        initializeQuiz();
+    </script>
+</body>
+
+</html>

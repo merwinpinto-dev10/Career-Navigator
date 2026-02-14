@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Test - Career Navigator</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="quiz-container">
+        <header class="quiz-header">
+            <a href="dashboard.html" class="back-button">← Back to Dashboard</a>
+            <h1>🧪 Aptitude & IQ Test</h1>
+            <div class="test-info">
+                <p>Time Remaining: <span id="timer" class="timer">15:00</span></p>
+                <p>Score: <span id="score">0</span> / <span id="maxScore">0</span></p>
+            </div>
+        </header>
+
+        <main class="quiz-content">
+            <div id="testContainer">
+                <!-- Test questions will be loaded here -->
+            </div>
+
+            <div class="quiz-navigation">
+                <button id="checkAnswer" onclick="checkAnswer()" class="btn btn-primary">Check Answer</button>
+                <button id="nextQuestion" onclick="nextTestQuestion()" class="btn btn-success"
+                    style="display: none;">Next Question</button>
+                <button id="finishTest" onclick="finishTest()" class="btn btn-success" style="display: none;">Finish
+                    Test</button>
+            </div>
+        </main>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Test Complete!</h2>
+                <div id="testResults"></div>
+                <button onclick="window.location.href='dashboard.html'" class="btn btn-primary btn-block">Return to
+                    Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const aptitudeQuestions = [
+            {
+                id: 1,
+                question: 'If 5 workers can complete a task in 12 days, how many days will it take 3 workers to complete the same task?',
+                type: 'number',
+                correctAnswer: 20,
+                explanation: '5 workers × 12 days = 60 worker-days needed. 60 ÷ 3 workers = 20 days'
+            },
+            {
+                id: 2,
+                question: 'What is the next number in the sequence: 2, 6, 12, 20, 30, ?',
+                type: 'number',
+                correctAnswer: 42,
+                explanation: 'The differences between consecutive numbers are 4, 6, 8, 10, 12. The next difference is 12, so 30 + 12 = 42'
+            },
+            {
+                id: 3,
+                question: 'If CODE is written as DPEF, how would BRAIN be written?',
+                type: 'text',
+                correctAnswer: 'CSBJO',
+                explanation: 'Each letter is shifted by one position forward in the alphabet'
+            },
+            {
+                id: 4,
+                question: 'A clock shows 3:15. What is the angle between the hour and minute hands?',
+                type: 'number',
+                correctAnswer: 7.5,
+                tolerance: 0.5,
+                explanation: 'At 3:15, the minute hand is at 90° and the hour hand is at 97.5°. The angle is 7.5°'
+            },
+            {
+                id: 5,
+                question: 'Which word does NOT belong: Apple, Banana, Carrot, Mango, Orange',
+                type: 'text',
+                correctAnswer: 'Carrot',
+                explanation: 'Carrot is a vegetable; all others are fruits'
+            },
+            {
+                id: 6,
+                question: 'If a car travels 240 km in 3 hours, what is its average speed in km/h?',
+                type: 'number',
+                correctAnswer: 80,
+                explanation: 'Speed = Distance ÷ Time = 240 ÷ 3 = 80 km/h'
+            },
+            {
+                id: 7,
+                question: 'What is 15% of 200?',
+                type: 'number',
+                correctAnswer: 30,
+                explanation: '200 × 0.15 = 30'
+            },
+            {
+                id: 8,
+                question: 'Complete the analogy: Doctor : Hospital :: Teacher : ?',
+                type: 'text',
+                correctAnswer: 'School',
+                explanation: 'A doctor works in a hospital, and a teacher works in a school'
+            },
+            {
+                id: 9,
+                question: 'How many sides does a hexagon have?',
+                type: 'number',
+                correctAnswer: 6,
+                explanation: 'A hexagon has 6 sides'
+            },
+            {
+                id: 10,
+                question: 'If 3x + 5 = 20, what is the value of x?',
+                type: 'number',
+                correctAnswer: 5,
+                explanation: '3x = 15, so x = 5'
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeRemaining = 900; // 15 minutes in seconds
+        let timerInterval;
+
+        function startTest() {
+            displayTestQuestion();
+            startTimer();
+            document.getElementById('maxScore').textContent = aptitudeQuestions.length;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            if (timeRemaining < 60) {
+                document.getElementById('timer').style.color = '#ef4444';
+            }
+        }
+
+        function displayTestQuestion() {
+            const question = aptitudeQuestions[currentQuestionIndex];
+            const container = document.getElementById('testContainer');
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <h3>Question ${currentQuestionIndex + 1} of ${aptitudeQuestions.length}</h3>
+                    </div>
+                    <h2 class="question-title">${question.question}</h2>
+                    <div class="answer-input">
+                        <input type="${question.type === 'number' ? 'number' : 'text'}" 
+                               id="userAnswer" 
+                               placeholder="Enter your answer" 
+                               class="input-field">
+                    </div>
+                    <div id="feedback" class="feedback" style="display: none;"></div>
+                </div>
+            `;
+
+            // Reset buttons
+            document.getElementById('checkAnswer').style.display = 'block';
+            document.getElementById('nextQuestion').style.display = 'none';
+            document.getElementById('finishTest').style.display = 'none';
+        }
+
+        function checkAnswer() {
+            const question = aptitudeQuestions[currentQuestionIndex];
+            const userAnswer = document.getElementById('userAnswer').value.trim();
+            const feedback = document.getElementById('feedback');
+
+            if (!userAnswer) {
+                alert('Please enter an answer');
+                return;
+            }
+
+            let isCorrect = false;
+
+            if (question.type === 'number') {
+                const correctNum = parseFloat(question.correctAnswer);
+                const userNum = parseFloat(userAnswer);
+                const tolerance = question.tolerance || 0;
+                isCorrect = Math.abs(userNum - correctNum) <= tolerance;
+            } else {
+                isCorrect = userAnswer.toLowerCase() === question.correctAnswer.toLowerCase();
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').textContent = score;
+                feedback.className = 'feedback feedback-correct';
+                feedback.innerHTML = `<strong>✓ Correct!</strong><br>${question.explanation}`;
+            } else {
+                feedback.className = 'feedback feedback-incorrect';
+                feedback.innerHTML = `<strong>✗ Incorrect.</strong><br>Correct answer: ${question.correctAnswer}<br>${question.explanation}`;
+            }
+
+            feedback.style.display = 'block';
+            document.getElementById('checkAnswer').style.display = 'none';
+
+            if (currentQuestionIndex < aptitudeQuestions.length - 1) {
+                document.getElementById('nextQuestion').style.display = 'block';
+            } else {
+                document.getElementById('finishTest').style.display = 'block';
+            }
+        }
+
+        function nextTestQuestion() {
+            currentQuestionIndex++;
+            displayTestQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function finishTest() {
+            clearInterval(timerInterval);
+
+            const percentage = (score / aptitudeQuestions.length) * 100;
+            const timeSpent = 900 - timeRemaining;
+            const minutesSpent = Math.floor(timeSpent / 60);
+            const secondsSpent = timeSpent % 60;
+
+            let performanceLevel;
+            let feedback;
+
+            if (percentage >= 90) {
+                performanceLevel = 'Excellent';
+                feedback = 'Outstanding performance! You have strong analytical and problem-solving skills.';
+            } else if (percentage >= 70) {
+                performanceLevel = 'Good';
+                feedback = 'Great job! You have solid aptitude in logical reasoning and problem-solving.';
+            } else if (percentage >= 50) {
+                performanceLevel = 'Average';
+                feedback = 'Good effort! With more practice, you can improve your problem-solving abilities.';
+            } else {
+                performanceLevel = 'Needs Improvement';
+                feedback = 'Keep practicing! Focus on strengthening your analytical and mathematical skills.';
+            }
+
+            document.getElementById('testResults').innerHTML = `
+                <div class="results-summary">
+                    <h3 class="performance-level">${performanceLevel}</h3>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span class="score-percentage">${percentage.toFixed(1)}%</span>
+                        </div>
+                    </div>
+                    <p class="score-text">You scored ${score} out of ${aptitudeQuestions.length}</p>
+                    <p class="time-text">Time taken: ${minutesSpent}m ${secondsSpent}s</p>
+                    <p class="feedback-text">${feedback}</p>
+                </div>
+            `;
+
+            document.getElementById('resultsModal').style.display = 'flex';
+        }
+
+        // Initialize test
+        startTest();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Career Navigator</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-brand">🎯 Career Navigator</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="career_quiz.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    <span>Career Quiz</span>
+                </a>
+                <a href="recommendations.html" class="nav-item">
+                    <span class="nav-icon">💼</span>
+                    <span>Recommendations</span>
+                </a>
+                <a href="aptitude_test.html" class="nav-item">
+                    <span class="nav-icon">🧪</span>
+                    <span>Aptitude Test</span>
+                </a>
+                <a href="trivia.html" class="nav-item">
+                    <span class="nav-icon">🎮</span>
+                    <span>Trivia Quiz</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn btn-outline btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <span id="userName">Welcome!</span>
+                    <div class="user-avatar">👤</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <h2 class="section-heading">Quick Actions</h2>
+                    <div class="action-cards">
+                        <a href="career_quiz.html" class="action-card">
+                            <div class="action-icon">📝</div>
+                            <h3>Take Career Quiz</h3>
+                            <p>Answer questions to get personalized recommendations</p>
+                        </a>
+                        <a href="aptitude_test.html" class="action-card">
+                            <div class="action-icon">🧪</div>
+                            <h3>Aptitude Test</h3>
+                            <p>Test your skills and knowledge</p>
+                        </a>
+                        <a href="recommendations.html" class="action-card">
+                            <div class="action-icon">🔍</div>
+                            <h3>Explore Careers</h3>
+                            <p>Browse all available career paths</p>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Stats Overview -->
+                <section class="stats-section">
+                    <h2 class="section-heading">Your Progress</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-content">
+                                <h3 id="quizCount">0</h3>
+                                <p>Quizzes Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💼</div>
+                            <div class="stat-content">
+                                <h3 id="careerCount">15+</h3>
+                                <p>Careers Available</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <h3 id="recommendCount">0</h3>
+                                <p>Recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="activity-section">
+                    <h2 class="section-heading">Recent Activity</h2>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <div class="activity-icon">🎯</div>
+                            <div class="activity-content">
+                                <h4>Welcome to Career Navigator!</h4>
+                                <p>Start by taking the career quiz to get personalized recommendations</p>
+                                <span class="activity-time">Just now</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recommended Careers Preview -->
+                <section class="preview-section">
+                    <h2 class="section-heading">Popular Career Paths</h2>
+                    <div class="career-preview-grid" id="careerPreview">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check authentication
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (!user.username) {
+            window.location.href = 'index.html';
+        }
+
+        // Display user name
+        document.getElementById('userName').textContent = `Welcome, ${user.full_name || user.username}!`;
+
+        // Load popular careers
+        async function loadPopularCareers() {
+            try {
+                const response = await fetch('http://localhost:5000/api/careers');
+                const data = await response.json();
+
+                if (data.success) {
+                    const previewGrid = document.getElementById('careerPreview');
+                    const careers = data.careers.slice(0, 6); // Show first 6
+
+                    previewGrid.innerHTML = careers.map(career => `
+                        <div class="career-preview-card">
+                            <h3>${career.name}</h3>
+                            <p class="career-category">${career.category}</p>
+                            <p class="career-description">${career.description.substring(0, 100)}...</p>
+                            <div class="career-salary">
+                                💰 $${career.salary_range.min.toLocaleString()} - $${career.salary_range.max.toLocaleString()}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading careers:', error);
+            }
+        }
+
+        // Load user stats (if available from profile)
+        async function loadUserStats() {
+            try {
+                const response = await fetch('http://localhost:5001/api/user/profile', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('quizCount').textContent =
+                        data.profile.quiz_history?.length || 0;
+                    document.getElementById('recommendCount').textContent =
+                        data.profile.recommendations_history?.length || 0;
+                }
+            } catch (error) {
+                console.error('Error loading user stats:', error);
+            }
+        }
+
+        // Logout handler
+        async function handleLogout() {
+            try {
+                await fetch('http://localhost:5001/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error('Logout error:', error);
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize
+        loadPopularCareers();
+        loadUserStats();
+    </script>
+</body>
+
+</html>

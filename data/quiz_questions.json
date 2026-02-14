@@ -1,0 +1,451 @@
+{
+    "career_quiz": [
+        {
+            "id": "q1",
+            "question": "What type of activities do you enjoy the most?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "technology",
+                    "label": "Working with computers and technology",
+                    "interests": [
+                        "technology",
+                        "computers"
+                    ],
+                    "skills": [
+                        "technical"
+                    ]
+                },
+                {
+                    "value": "creative",
+                    "label": "Creating art, designs, or content",
+                    "interests": [
+                        "creativity",
+                        "art"
+                    ],
+                    "skills": [
+                        "creativity",
+                        "design"
+                    ]
+                },
+                {
+                    "value": "helping",
+                    "label": "Helping and caring for others",
+                    "interests": [
+                        "helping others",
+                        "healthcare"
+                    ],
+                    "skills": [
+                        "communication",
+                        "empathy"
+                    ]
+                },
+                {
+                    "value": "business",
+                    "label": "Managing projects and leading teams",
+                    "interests": [
+                        "business",
+                        "leadership"
+                    ],
+                    "skills": [
+                        "leadership",
+                        "management"
+                    ]
+                },
+                {
+                    "value": "science",
+                    "label": "Conducting experiments and research",
+                    "interests": [
+                        "science",
+                        "research"
+                    ],
+                    "skills": [
+                        "analytical thinking",
+                        "research"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q2",
+            "question": "Which skill do you consider your strongest?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "programming",
+                    "label": "Programming and coding",
+                    "skills": [
+                        "programming",
+                        "problem solving"
+                    ]
+                },
+                {
+                    "value": "communication",
+                    "label": "Communication and presentation",
+                    "skills": [
+                        "communication",
+                        "public speaking"
+                    ]
+                },
+                {
+                    "value": "problem-solving",
+                    "label": "Problem solving and analytics",
+                    "skills": [
+                        "problem solving",
+                        "analytical thinking"
+                    ]
+                },
+                {
+                    "value": "creativity",
+                    "label": "Creativity and design",
+                    "skills": [
+                        "creativity",
+                        "design",
+                        "artistic"
+                    ]
+                },
+                {
+                    "value": "organization",
+                    "label": "Organization and planning",
+                    "skills": [
+                        "organization",
+                        "planning",
+                        "time management"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q3",
+            "question": "What is your preferred work environment?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "office",
+                    "label": "Traditional office setting",
+                    "work_environment": "office"
+                },
+                {
+                    "value": "remote",
+                    "label": "Remote or work from home",
+                    "work_environment": "remote"
+                },
+                {
+                    "value": "mixed",
+                    "label": "Hybrid (mix of office and field work)",
+                    "work_environment": "office"
+                },
+                {
+                    "value": "hospital",
+                    "label": "Healthcare facilities",
+                    "work_environment": "hospital"
+                },
+                {
+                    "value": "school",
+                    "label": "Educational institutions",
+                    "work_environment": "school"
+                }
+            ]
+        },
+        {
+            "id": "q4",
+            "question": "What motivates you most in a career?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "high-salary",
+                    "label": "High salary and financial stability",
+                    "priority": "salary"
+                },
+                {
+                    "value": "impact",
+                    "label": "Making a positive impact on society",
+                    "priority": "impact"
+                },
+                {
+                    "value": "creativity",
+                    "label": "Creative freedom and expression",
+                    "priority": "creativity"
+                },
+                {
+                    "value": "growth",
+                    "label": "Career growth and advancement",
+                    "priority": "growth"
+                },
+                {
+                    "value": "balance",
+                    "label": "Work-life balance",
+                    "priority": "balance"
+                }
+            ]
+        },
+        {
+            "id": "q5",
+            "question": "How do you prefer to solve problems?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "analytical",
+                    "label": "Through data analysis and logic",
+                    "skills": [
+                        "analytical thinking",
+                        "data analysis"
+                    ]
+                },
+                {
+                    "value": "creative",
+                    "label": "Through creative and innovative solutions",
+                    "skills": [
+                        "creativity",
+                        "innovation"
+                    ]
+                },
+                {
+                    "value": "collaborative",
+                    "label": "By collaborating with others",
+                    "skills": [
+                        "teamwork",
+                        "communication"
+                    ]
+                },
+                {
+                    "value": "research",
+                    "label": "Through research and study",
+                    "skills": [
+                        "research",
+                        "critical thinking"
+                    ]
+                },
+                {
+                    "value": "practical",
+                    "label": "Through hands-on experimentation",
+                    "skills": [
+                        "practical skills",
+                        "experimentation"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q6",
+            "question": "What level of education are you pursuing or have completed?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "high-school",
+                    "label": "High School",
+                    "education": "High School Diploma"
+                },
+                {
+                    "value": "associate",
+                    "label": "Associate Degree",
+                    "education": "Associate Degree"
+                },
+                {
+                    "value": "bachelors",
+                    "label": "Bachelor's Degree",
+                    "education": "Bachelor's Degree"
+                },
+                {
+                    "value": "masters",
+                    "label": "Master's Degree",
+                    "education": "Master's Degree"
+                },
+                {
+                    "value": "doctoral",
+                    "label": "Doctoral Degree",
+                    "education": "Doctoral Degree"
+                }
+            ]
+        },
+        {
+            "id": "q7",
+            "question": "Which of these interests you the most?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "mathematics",
+                    "label": "Mathematics and statistics",
+                    "interests": [
+                        "mathematics",
+                        "data"
+                    ],
+                    "skills": [
+                        "mathematics",
+                        "statistics"
+                    ]
+                },
+                {
+                    "value": "writing",
+                    "label": "Writing and storytelling",
+                    "interests": [
+                        "writing",
+                        "communication"
+                    ],
+                    "skills": [
+                        "writing",
+                        "communication"
+                    ]
+                },
+                {
+                    "value": "design",
+                    "label": "Design and visual arts",
+                    "interests": [
+                        "design",
+                        "creativity"
+                    ],
+                    "skills": [
+                        "design",
+                        "creativity"
+                    ]
+                },
+                {
+                    "value": "healthcare",
+                    "label": "Healthcare and medicine",
+                    "interests": [
+                        "healthcare",
+                        "helping others"
+                    ],
+                    "skills": [
+                        "medical knowledge",
+                        "patient care"
+                    ]
+                },
+                {
+                    "value": "engineering",
+                    "label": "Engineering and construction",
+                    "interests": [
+                        "engineering",
+                        "building"
+                    ],
+                    "skills": [
+                        "engineering",
+                        "technical skills"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q8",
+            "question": "How would you describe your personality?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "analytical",
+                    "label": "Analytical and logical",
+                    "personality": [
+                        "analytical",
+                        "logical"
+                    ]
+                },
+                {
+                    "value": "creative",
+                    "label": "Creative and artistic",
+                    "personality": [
+                        "creative",
+                        "artistic"
+                    ]
+                },
+                {
+                    "value": "outgoing",
+                    "label": "Outgoing and social",
+                    "personality": [
+                        "outgoing",
+                        "social"
+                    ]
+                },
+                {
+                    "value": "compassionate",
+                    "label": "Compassionate and caring",
+                    "personality": [
+                        "compassionate",
+                        "empathetic"
+                    ]
+                },
+                {
+                    "value": "detail-oriented",
+                    "label": "Detail-oriented and organized",
+                    "personality": [
+                        "detail-oriented",
+                        "organized"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q9",
+            "question": "What type of tasks do you enjoy?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "technical",
+                    "label": "Technical and hands-on tasks",
+                    "interests": [
+                        "technology",
+                        "hands-on work"
+                    ]
+                },
+                {
+                    "value": "strategic",
+                    "label": "Strategic planning and decision-making",
+                    "interests": [
+                        "strategy",
+                        "leadership"
+                    ]
+                },
+                {
+                    "value": "creative-work",
+                    "label": "Creative and design work",
+                    "interests": [
+                        "creativity",
+                        "design"
+                    ]
+                },
+                {
+                    "value": "interpersonal",
+                    "label": "Interpersonal communication",
+                    "interests": [
+                        "communication",
+                        "people"
+                    ]
+                },
+                {
+                    "value": "research",
+                    "label": "Research and analysis",
+                    "interests": [
+                        "research",
+                        "analysis"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q10",
+            "question": "What is your expected salary range?",
+            "type": "multiple-choice",
+            "options": [
+                {
+                    "value": "flexible",
+                    "label": "I prioritize passion over salary",
+                    "salary_preference": "flexible"
+                },
+                {
+                    "value": "medium",
+                    "label": "$50,000 - $80,000 per year",
+                    "salary_preference": "medium"
+                },
+                {
+                    "value": "high",
+                    "label": "$80,000+ per year",
+                    "salary_preference": "high"
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "version": "1.0",
+        "total_questions": 10,
+        "estimated_time_minutes": 5,
+        "description": "Career assessment quiz to determine user interests, skills, and career preferences"
+    }
+}

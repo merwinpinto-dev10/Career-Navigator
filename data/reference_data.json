@@ -1,0 +1,278 @@
+{
+    "education_levels": [
+        {
+            "id": "high_school",
+            "name": "High School Diploma",
+            "typical_duration_years": 4,
+            "description": "Completion of secondary education"
+        },
+        {
+            "id": "associate",
+            "name": "Associate Degree",
+            "typical_duration_years": 2,
+            "description": "Two-year college degree",
+            "common_fields": [
+                "Nursing",
+                "IT Support",
+                "Business Administration"
+            ]
+        },
+        {
+            "id": "bachelors",
+            "name": "Bachelor's Degree",
+            "typical_duration_years": 4,
+            "description": "Four-year college degree",
+            "common_fields": [
+                "Computer Science",
+                "Engineering",
+                "Business",
+                "Psychology",
+                "Biology"
+            ]
+        },
+        {
+            "id": "masters",
+            "name": "Master's Degree",
+            "typical_duration_years": 2,
+            "description": "Graduate degree requiring bachelor's as prerequisite",
+            "common_fields": [
+                "MBA",
+                "Data Science",
+                "Education",
+                "Public Health"
+            ]
+        },
+        {
+            "id": "doctoral",
+            "name": "Doctoral Degree",
+            "typical_duration_years": 5,
+            "description": "Highest level of academic degree",
+            "common_fields": [
+                "Medicine",
+                "Law",
+                "Research",
+                "Psychology"
+            ]
+        }
+    ],
+    "career_categories": [
+        {
+            "id": "technology",
+            "name": "Technology",
+            "description": "Careers in IT, software development, and technology innovation",
+            "icon": "💻",
+            "typical_careers": [
+                "Software Engineer",
+                "Data Scientist",
+                "Cybersecurity Analyst",
+                "Web Developer"
+            ]
+        },
+        {
+            "id": "healthcare",
+            "name": "Healthcare",
+            "description": "Medical and health-related professions",
+            "icon": "🏥",
+            "typical_careers": [
+                "Doctor",
+                "Nurse",
+                "Physical Therapist",
+                "Medical Technician"
+            ]
+        },
+        {
+            "id": "business",
+            "name": "Business & Finance",
+            "description": "Business management, finance, and entrepreneurship",
+            "icon": "💼",
+            "typical_careers": [
+                "Financial Analyst",
+                "Marketing Manager",
+                "Business Consultant",
+                "Accountant"
+            ]
+        },
+        {
+            "id": "creative",
+            "name": "Creative Arts",
+            "description": "Design, media, and creative professions",
+            "icon": "🎨",
+            "typical_careers": [
+                "UX Designer",
+                "Graphic Designer",
+                "Content Creator",
+                "Animator"
+            ]
+        },
+        {
+            "id": "engineering",
+            "name": "Engineering",
+            "description": "Engineering and technical design fields",
+            "icon": "⚙️",
+            "typical_careers": [
+                "Civil Engineer",
+                "Mechanical Engineer",
+                "Electrical Engineer"
+            ]
+        },
+        {
+            "id": "education",
+            "name": "Education",
+            "description": "Teaching and educational services",
+            "icon": "📚",
+            "typical_careers": [
+                "Teacher",
+                "Professor",
+                "Training Specialist",
+                "Educational Consultant"
+            ]
+        }
+    ],
+    "skills_taxonomy": {
+        "technical_skills": [
+            "Programming",
+            "Data Analysis",
+            "Web Development",
+            "Database Management",
+            "Cloud Computing",
+            "Cybersecurity",
+            "Machine Learning",
+            "DevOps"
+        ],
+        "soft_skills": [
+            "Communication",
+            "Leadership",
+            "Teamwork",
+            "Problem Solving",
+            "Critical Thinking",
+            "Time Management",
+            "Adaptability",
+            "Creativity"
+        ],
+        "business_skills": [
+            "Project Management",
+            "Financial Analysis",
+            "Marketing",
+            "Sales",
+            "Strategic Planning",
+            "Negotiation",
+            "Customer Service"
+        ],
+        "creative_skills": [
+            "Graphic Design",
+            "UX/UI Design",
+            "Content Writing",
+            "Video Editing",
+            "Photography",
+            "Illustration",
+            "Animation"
+        ]
+    },
+    "work_environments": [
+        {
+            "id": "office",
+            "name": "Office",
+            "description": "Traditional office or corporate environment",
+            "flexibility": "medium"
+        },
+        {
+            "id": "remote",
+            "name": "Remote",
+            "description": "Work from home or anywhere",
+            "flexibility": "high"
+        },
+        {
+            "id": "hybrid",
+            "name": "Hybrid",
+            "description": "Mix of office and remote work",
+            "flexibility": "high"
+        },
+        {
+            "id": "hospital",
+            "name": "Healthcare Facility",
+            "description": "Hospital, clinic, or medical center",
+            "flexibility": "low"
+        },
+        {
+            "id": "school",
+            "name": "Educational Institution",
+            "description": "School, college, or university",
+            "flexibility": "medium"
+        },
+        {
+            "id": "field",
+            "name": "Field Work",
+            "description": "On-site at various locations",
+            "flexibility": "medium"
+        }
+    ],
+    "salary_ranges": {
+        "entry_level": {
+            "min": 30000,
+            "max": 50000,
+            "currency": "USD"
+        },
+        "mid_level": {
+            "min": 50000,
+            "max": 80000,
+            "currency": "USD"
+        },
+        "senior_level": {
+            "min": 80000,
+            "max": 120000,
+            "currency": "USD"
+        },
+        "executive_level": {
+            "min": 120000,
+            "max": 200000,
+            "currency": "USD"
+        }
+    },
+    "personality_types": [
+        {
+            "type": "analytical",
+            "description": "Logical, detail-oriented, enjoys problem-solving",
+            "suitable_careers": [
+                "Software Engineer",
+                "Data Scientist",
+                "Financial Analyst"
+            ]
+        },
+        {
+            "type": "creative",
+            "description": "Imaginative, artistic, innovative thinker",
+            "suitable_careers": [
+                "UX Designer",
+                "Graphic Designer",
+                "Content Creator"
+            ]
+        },
+        {
+            "type": "social",
+            "description": "People-oriented, communicative, empathetic",
+            "suitable_careers": [
+                "Teacher",
+                "Nurse",
+                "Marketing Manager"
+            ]
+        },
+        {
+            "type": "enterprising",
+            "description": "Leadership-oriented, persuasive, ambitious",
+            "suitable_careers": [
+                "Business Consultant",
+                "Project Manager",
+                "Entrepreneur"
+            ]
+        },
+        {
+            "type": "investigative",
+            "description": "Curious, research-oriented, analytical",
+            "suitable_careers": [
+                "Research Scientist",
+                "Data Analyst",
+                "Psychologist"
+            ]
+        }
+    ]
+}

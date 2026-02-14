@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendations - Career Navigator</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-brand">🎯 Career Navigator</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="career_quiz.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    <span>Career Quiz</span>
+                </a>
+                <a href="recommendations.html" class="nav-item active">
+                    <span class="nav-icon">💼</span>
+                    <span>Recommendations</span>
+                </a>
+                <a href="aptitude_test.html" class="nav-item">
+                    <span class="nav-icon">🧪</span>
+                    <span>Aptitude Test</span>
+                </a>
+                <a href="trivia.html" class="nav-item">
+                    <span class="nav-icon">🎮</span>
+                    <span>Trivia Quiz</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="btn btn-outline btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Career Recommendations</h1>
+                <button onclick="window.location.href='career_quiz.html'" class="btn btn-primary">Retake Quiz</button>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Recommendations -->
+                <section class="recommendations-section">
+                    <div id="recommendationsContainer">
+                        <div class="loading-state">
+                            <div class="loader"></div>
+                            <p>Loading your personalized career recommendations...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- All Careers -->
+                <section class="all-careers-section">
+                    <h2 class="section-heading">Explore All Careers</h2>
+                    <div class="filter-controls">
+                        <input type="text" id="searchInput" placeholder="Search careers..." class="search-input">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div id="careersGrid" class="careers-grid"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let allCareers = [];
+
+        async function loadRecommendations() {
+            const container = document.getElementById('recommendationsContainer');
+
+            // Check for recommendations from quiz
+            const storedRecommendations = localStorage.getItem('latestRecommendations');
+
+            if (storedRecommendations) {
+                const recommendations = JSON.parse(storedRecommendations);
+                displayRecommendations(recommendations);
+            } else {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>No Recommendations Yet</h3>
+                        <p>Take the career quiz to get personalized recommendations based on your interests and skills.</p>
+                        <button onclick="window.location.href='career_quiz.html'" class="btn btn-primary">Take Career Quiz</button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendationsContainer');
+
+            container.innerHTML = `
+                <h2 class="section-heading">Your Top Career Matches</h2>
+                <p class="section-subtitle">Based on your quiz responses, here are careers that match your profile:</p>
+                <div class="recommendations-grid">
+                    ${recommendations.map(career => `
+                        <div class="recommendation-card">
+                            <div class="card-header">
+                                <h3>${career.name}</h3>
+                                <span class="match-badge">${career.match_score}% Match</span>
+                            </div>
+                            <p class="career-category">${career.category}</p>
+                            <p class="career-description">${career.description}</p>
+                            
+                            <div class="match-reasons">
+                                <h4>Why this matches you:</h4>
+                                <ul>
+                                    ${career.match_reasons.map(reason => `<li>${reason}</li>`).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div class="career-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">💰 Salary Range:</span>
+                                    <span class="detail-value">$${career.salary_range.min.toLocaleString()} - $${career.salary_range.max.toLocaleString()}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">🎓 Education:</span>
+                                    <span class="detail-value">${career.education_required}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">📈 Growth Rate:</span>
+                                    <span class="detail-value">${career.growth_rate}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">🎯 Job Outlook:</span>
+                                    <span class="detail-value">${career.job_outlook}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="career-skills">
+                                <h4>Required Skills:</h4>
+                                <div class="skills-tags">
+                                    ${career.required_skills.slice(0, 5).map(skill =>
+                `<span class="skill-tag">${skill}</span>`
+            ).join('')}
+                                </div>
+                            </div>
+                            
+                            <button onclick="viewCareerDetails(${career.id})" class="btn btn-outline btn-block">View Full Profile</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        async function loadAllCareers() {
+            try {
+                const response = await fetch('http://localhost:5000/api/careers');
+                const data = await response.json();
+
+                if (data.success) {
+                    allCareers = data.careers;
+                    populateCategories();
+                    displayCareers(allCareers);
+                }
+            } catch (error) {
+                console.error('Error loading careers:', error);
+            }
+        }
+
+        function populateCategories() {
+            const categories = [...new Set(allCareers.map(c => c.category))];
+            const select = document.getElementById('categoryFilter');
+
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                select.appendChild(option);
+            });
+        }
+
+        function displayCareers(careers) {
+            const grid = document.getElementById('careersGrid');
+
+            grid.innerHTML = careers.map(career => `
+                <div class="career-card">
+                    <h3>${career.name}</h3>
+                    <p class="career-category">${career.category}</p>
+                    <p class="career-description">${career.description.substring(0, 120)}...</p>
+                    <div class="career-salary">
+                        💰 $${career.salary_range.min.toLocaleString()} - $${career.salary_range.max.toLocaleString()}
+                    </div>
+                    <button onclick="viewCareerDetails(${career.id})" class="btn btn-outline btn-sm">Learn More</button>
+                </div>
+            `).join('');
+        }
+
+        // Search and filter
+        document.getElementById('searchInput')?.addEventListener('input', (e) => {
+            filterCareers();
+        });
+
+        document.getElementById('categoryFilter')?.addEventListener('change', (e) => {
+            filterCareers();
+        });
+
+        function filterCareers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+
+            let filtered = allCareers;
+
+            if (searchTerm) {
+                filtered = filtered.filter(career =>
+                    career.name.toLowerCase().includes(searchTerm) ||
+                    career.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (category) {
+                filtered = filtered.filter(career => career.category === category);
+            }
+
+            displayCareers(filtered);
+        }
+
+        function viewCareerDetails(careerId) {
+            window.location.href = `career_profile.html?id=${careerId}`;
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch('http://localhost:5001/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            } catch (error) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize
+        loadRecommendations();
+        loadAllCareers();
+    </script>
+</body>
+
+</html>

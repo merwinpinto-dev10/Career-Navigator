@@ -1,0 +1,482 @@
+/* ===================================
+   Quiz & Test Styles
+   =================================== */
+
+.quiz-container {
+    min-height: 100vh;
+    background: var(--bg-secondary);
+}
+
+/* ===================================
+   Quiz Header
+   =================================== */
+.quiz-header {
+    background: white;
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: var(--spacing-md);
+    transition: all var(--transition-fast);
+}
+
+.back-button:hover {
+    transform: translateX(-5px);
+    color: var(--primary-dark);
+}
+
+.quiz-header h1 {
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-3xl);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    transition: width var(--transition-base);
+    border-radius: var(--radius-full);
+}
+
+.progress-text {
+    text-align: center;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ===================================
+   Test Info Bar
+   =================================== */
+.test-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-md);
+}
+
+.test-info p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.timer {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ===================================
+   Trivia Stats
+   =================================== */
+.trivia-stats {
+    display: flex;
+    gap: var(--spacing-xl);
+    justify-content: center;
+    margin-top: var(--spacing-md);
+}
+
+.trivia-stats .stat {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.trivia-stats span {
+    color: var(--primary-color);
+    font-size: var(--font-size-2xl);
+}
+
+/* ===================================
+   Quiz Content
+   =================================== */
+.quiz-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl);
+}
+
+.question-card {
+    background: white;
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: var(--spacing-xl);
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-header {
+    margin-bottom: var(--spacing-md);
+}
+
+.question-header h3 {
+    color: var(--primary-color);
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+.question-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+/* ===================================
+   Quiz Options (Multiple Choice)
+   =================================== */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-lg);
+    background: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.option-label:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.option-label input[type="radio"] {
+    margin-right: var(--spacing-md);
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.option-label input[type="radio"]:checked~.option-text {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.option-label:has(input:checked) {
+    background: rgba(102, 126, 234, 0.1);
+    border-color: var(--primary-color);
+}
+
+.option-text {
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+}
+
+/* ===================================
+   Trivia Options (Buttons)
+   =================================== */
+.trivia-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.trivia-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: left;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+}
+
+.trivia-option:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.trivia-option.selected {
+    background: rgba(102, 126, 234, 0.1);
+    border-color: var(--primary-color);
+}
+
+.trivia-option.correct {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: var(--success-color);
+}
+
+.trivia-option.incorrect {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--error-color);
+}
+
+.trivia-option:disabled {
+    cursor: not-allowed;
+}
+
+.option-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.trivia-option.correct .option-letter {
+    background: var(--success-color);
+    color: white;
+}
+
+.trivia-option.incorrect .option-letter {
+    background: var(--error-color);
+    color: white;
+}
+
+/* ===================================
+   Answer Input (Fill in the blank)
+   =================================== */
+.answer-input {
+    margin: var(--spacing-xl) 0;
+}
+
+/* ===================================
+   Feedback Messages
+   =================================== */
+.feedback {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border-left: 4px solid;
+}
+
+.feedback-correct {
+    background: rgba(16, 185, 129, 0.1);
+    border-left-color: var(--success-color);
+    color: var(--success-color);
+}
+
+.feedback-incorrect {
+    background: rgba(239, 68, 68, 0.1);
+    border-left-color: var(--error-color);
+    color: var(--error-color);
+}
+
+.feedback strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: var(--font-size-lg);
+}
+
+/* ===================================
+   Quiz Navigation
+   =================================== */
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-2xl);
+}
+
+/* ===================================
+   Category Badge
+   =================================== */
+.category-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ===================================
+   Results Modal & Summary
+   =================================== */
+.results-summary {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.results-emoji {
+    font-size: 5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.performance-level {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-lg);
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.score-display {
+    margin: var(--spacing-xl) 0;
+}
+
+.score-circle {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: var(--radius-full);
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn 0.6s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.score-percentage {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+}
+
+.score-text {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: var(--spacing-md) 0;
+}
+
+.time-text {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.feedback-text {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-top: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+@media (max-width: 768px) {
+    .quiz-content {
+        padding: var(--spacing-md);
+    }
+
+    .question-card {
+        padding: var(--spacing-lg);
+    }
+
+    .question-title {
+        font-size: var(--font-size-xl);
+    }
+
+    .quiz-navigation {
+        flex-direction: column;
+        padding: 0 var(--spacing-md);
+    }
+
+    .quiz-navigation .btn {
+        width: 100%;
+    }
+
+    .score-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .score-percentage {
+        font-size: 2rem;
+    }
+
+    .test-info {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+
+/* ===================================
+   Animations
+   =================================== */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.btn-primary:active {
+    animation: pulse 0.3s ease-in-out;
+}
